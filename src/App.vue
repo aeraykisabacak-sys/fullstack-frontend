@@ -1,11 +1,12 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 
+const API_URL = import.meta.env.VITE_API_URL ?? '';
 const message = ref('Loading...');
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/hello');
+    const res = await fetch(`${API_URL}/api/hello`);
     const data = await res.json();
     message.value = data.message;
   } catch {
